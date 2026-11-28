@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Herencia del Primer Reino</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  background:
+    linear-gradient(#1b120bd9, #1b120bd9),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: 'Cinzel', serif;
+}
+
+.poster {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  padding: 15px;
+  background: linear-gradient(135deg, #55371d, #a77a43, #55371d);
+  box-shadow: 0 25px 70px #000b;
+  animation: appear 1.5s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.inner {
+  position: relative;
+  min-height: 680px;
+  padding: 55px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #4a2d18;
+  background:
+    radial-gradient(ellipse at center, #f3e5c4, #c8a875);
+  border: 2px solid #e0bd7d;
+  outline: 1px solid #6f4a27;
+  outline-offset: -10px;
+}
+
+.inner::before,
+.inner::after {
+  content: "❧";
+  position: absolute;
+  color: #805a31;
+  font-size: 42px;
+}
+
+.inner::before {
+  top: 20px;
+  left: 25px;
+}
+
+.inner::after {
+  bottom: 20px;
+  right: 25px;
+  transform: rotate(180deg);
+}
+
+.crown {
+  font-size: 55px;
+  color: #805523;
+  margin-bottom: 15px;
+  text-shadow: 0 3px 4px #8b693b55;
+}
+
+.small-title {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #75512d;
+}
+
+h1 {
+  margin: 35px 0 20px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(32px, 7vw, 56px);
+  line-height: 1.35;
+  color: #4c2b16;
+  text-shadow: 2px 3px 0 #b18b57;
+}
+
+.subtitle {
+  max-width: 450px;
+  margin: 0 auto 35px;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #78552e;
+}
+
+.ornament {
+  margin: 12px 0;
+  color: #98713e;
+  font-size: 25px;
+  letter-spacing: 10px;
+}
+
+.enter-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 17px 30px;
+  color: #f5dfb2;
+  background: linear-gradient(135deg, #762c20, #45150f);
+  border: 2px solid #c69b58;
+  box-shadow: 0 7px 15px #4a291c66;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.enter-button:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, #923b2a, #5a1d13);
+  box-shadow: 0 10px 22px #4a291c88;
+}
+
+.seal {
+  position: absolute;
+  bottom: 25px;
+  right: 30px;
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8c78a;
+  background: radial-gradient(circle, #9b3428, #57150f);
+  border: 3px double #c49a5d;
+  border-radius: 50%;
+  font-size: 25px;
+  box-shadow: 0 4px 10px #0005;
+}
+
+@media(max-width: 500px) {
+  .inner {
+    min-height: 620px;
+    padding: 45px 20px;
+  }
+
+  .small-title {
+    letter-spacing: 3px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .enter-button {
+    padding: 15px 20px;
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="poster">
+  <div class="inner">
+
+    <div class="crown">♛</div>
+
+    <div class="small-title">
+      Las antiguas crónicas del reino
+    </div>
+
+    <div class="ornament">✧ ⚜ ✧</div>
+
+    <h1>
+      La disputa<br>
+      por la herencia
+    </h1>
+
+    <div class="ornament">❖ ✦ ❖</div>
+
+    <p class="subtitle">
+      SE BUSCAN NUEVOS HEREDEROS
+    </p>
+
+    <a href="libro.html" class="enter-button">
+      ENTRAR AL REINO
+    </a>
+
+    <div class="seal">⚜</div>
+
+  </div>
+</main>
+
+</body>
+</html>
