@@ -9,6 +9,165 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
+<section class="kingdom" id="reino">
+
+  <h2>El reino te espera</h2>
+
+  <p>
+    Explora el reino, descubre sus lugares y observa
+    cómo sus habitantes viven sus propias aventuras.
+  </p>
+
+  <div class="map-info">
+    <span id="clock">Hora del reino: --:--</span>
+    · Habitantes de prueba: 4
+  </div>
+
+  <div class="map-scene" id="mapa">
+
+    <div class="building castle">
+      <span class="symbol">🏰</span>
+      Castillo Real
+    </div>
+
+    <div class="building tavern">
+      <span class="symbol">🍺</span>
+      Taberna
+    </div>
+
+    <div class="building market">
+      <span class="symbol">🏪</span>
+      Mercado
+    </div>
+
+    <div class="building guild">
+      <span class="symbol">⚔️</span>
+      Gremios
+    </div>
+
+    <div class="building training">
+      <span class="symbol">🛡️</span>
+      Entrenamiento
+    </div>
+
+    <div class="building hospital">
+      <span class="symbol">🏥</span>
+      Hospital
+    </div>
+
+    <div class="character" id="habitante1">
+      <span class="character-icon">🧝</span>
+      <span class="character-name">Arin</span>
+      <span class="character-status">Paseando</span>
+    </div>
+
+    <div class="character" id="habitante2">
+      <span class="character-icon">🧙</span>
+      <span class="character-name">Lira</span>
+      <span class="character-status">Paseando</span>
+    </div>
+
+    <div class="character" id="habitante3">
+      <span class="character-icon">🧛</span>
+      <span class="character-name">Kael</span>
+      <span class="character-status">Paseando</span>
+    </div>
+
+    <div class="character" id="habitante4">
+      <span class="character-icon">🧝‍♀️</span>
+      <span class="character-name">Bruma</span>
+      <span class="character-status">Paseando</span>
+    </div>
+
+  </div>
+
+  <p>
+    Los habitantes siguen sus rutinas a lo largo del día.
+  </p>
+
+</section>
+
+<script>
+const habitantes = [
+  { id: "habitante1", ruta: {
+    manana: ["training", "market"],
+    tarde: ["guild", "castle"],
+    noche: ["tavern", "castle"]
+  }},
+  { id: "habitante2", ruta: {
+    manana: ["market", "castle"],
+    tarde: ["hospital", "guild"],
+    noche: ["tavern", "castle"]
+  }},
+  { id: "habitante3", ruta: {
+    manana: ["castle", "training"],
+    tarde: ["market", "guild"],
+    noche: ["castle", "tavern"]
+  }},
+  { id: "habitante4", ruta: {
+    manana: ["training", "hospital"],
+    tarde: ["castle", "market"],
+    noche: ["tavern", "castle"]
+  }}
+];
+
+const lugares = {
+  castle: { x: 50, y: 24, nombre: "En el castillo" },
+  tavern: { x: 19, y: 54, nombre: "En la taberna" },
+  market: { x: 80, y: 54, nombre: "En el mercado" },
+  guild: { x: 29, y: 83, nombre: "Visitando los gremios" },
+  training: { x: 70, y: 83, nombre: "Entrenando" },
+  hospital: { x: 50, y: 58, nombre: "En el hospital" }
+};
+
+let pasos = [0, 0, 0, 0];
+
+function obtenerActividad() {
+  const hora = new Date().getHours();
+
+  if (hora >= 6 && hora < 12) return "manana";
+  if (hora >= 12 && hora < 19) return "tarde";
+  return "noche";
+}
+
+function moverHabitantes() {
+  const actividad = obtenerActividad();
+
+  habitantes.forEach((habitante, indice) => {
+    const ruta = habitante.ruta[actividad];
+    const destino = ruta[pasos[indice] % ruta.length];
+    const lugar = lugares[destino];
+
+    const personaje = document.getElementById(habitante.id);
+
+    personaje.style.left = lugar.x + "%";
+    personaje.style.top = lugar.y + "%";
+
+    personaje.querySelector(".character-status").textContent =
+      lugar.nombre;
+
+    pasos[indice]++;
+  });
+}
+
+function actualizarHora() {
+  const ahora = new Date();
+
+  document.getElementById("clock").textContent =
+    "Hora del reino: " +
+    ahora.toLocaleTimeString("es-ES", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+}
+
+moverHabitantes();
+actualizarHora();
+
+setInterval(moverHabitantes, 5000);
+setInterval(actualizarHora, 10000);
+</script>
+
 <style>
 * {
   box-sizing: border-box;
