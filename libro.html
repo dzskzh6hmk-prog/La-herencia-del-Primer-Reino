@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las Crónicas del Primer Reino</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 12px 45px;
+  color: #4b321e;
+  font-family: 'IM Fell English', serif;
+  background:
+    radial-gradient(ellipse at center, #795b38, #24170e 85%);
+}
+
+.back {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 20px;
+  color: #e8d1a3;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.book {
+  max-width: 900px;
+  margin: auto;
+  padding: 13px;
+  background: linear-gradient(110deg, #53371e, #b18a51, #53371e);
+  border: 2px solid #d2ae70;
+  border-radius: 8px;
+  box-shadow: 0 25px 65px #000b;
+}
+
+.pages {
+  position: relative;
+  min-height: 680px;
+  padding: 38px 30px;
+  background:
+    radial-gradient(ellipse at center, #f7e9c9, #d6bd8e);
+  border: 1px solid #89683e;
+  box-shadow: inset 0 0 40px #80603944;
+}
+
+.pages::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #a68a5d;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.ornament {
+  text-align: center;
+  color: #9b753f;
+  font-size: 27px;
+  letter-spacing: 9px;
+}
+
+.eyebrow {
+  margin-top: 15px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #89663c;
+}
+
+h1 {
+  margin: 18px 0 10px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(29px, 6vw, 45px);
+  line-height: 1.35;
+  color: #513319;
+  text-shadow: 0 2px 0 #c5a36d;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 17px;
+  font-style: italic;
+  color: #795a35;
+}
+
+.divider {
+  margin: 24px auto;
+  text-align: center;
+  color: #a17b46;
+  letter-spacing: 8px;
+}
+
+.intro {
+  max-width: 580px;
+  margin: 25px auto;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.instruction {
+  margin: 30px 0 17px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #80603b;
+}
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  max-width: 680px;
+  margin: 20px auto;
+}
+
+.chapter-button {
+  position: relative;
+  min-height: 78px;
+  padding: 14px 10px;
+  color: #684722;
+  background: linear-gradient(145deg, #f5e4bd, #dfc28e);
+  border: 1px solid #a27b46;
+  box-shadow: 0 4px 8px #69451e22;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.chapter-button:hover,
+.chapter-button.active {
+  color: #f9e8c1;
+  background: linear-gradient(145deg, #81542d, #4e301b);
+  box-shadow: 0 0 13px #d5aa5e, 0 0 25px #c28c3d66;
+  transform: translateY(-2px);
+}
+
+.chapter-button .symbol {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 20px;
+  color: #a37a3f;
+}
+
+.chapter-button.active .symbol,
+.chapter-button:hover .symbol {
+  color: #f0d18d;
+}
+
+.story-panel {
+  display: none;
+  max-width: 650px;
+  min-height: 190px;
+  margin: 25px auto 10px;
+  padding: 25px;
+  background: #e8d5ae;
+  border: 2px double #a17a45;
+  box-shadow: inset 0 0 20px #a17a4522, 0 8px 18px #68451e22;
+  animation: reveal .45s ease both;
+}
+
+.story-panel.visible {
+  display: block;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-panel h2 {
+  margin: 0 0 15px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: #603d20;
+}
+
+.story-panel p {
+  font-size: 17px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.story-panel ul {
+  padding-left: 25px;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.close-hint {
+  margin-top: 15px;
+  text-align: center;
+  color: #96764a;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.music-box {
+  max-width: 440px;
+  margin: 30px auto 0;
+  padding: 15px;
+  text-align: center;
+  background: #49301e;
+  border: 2px solid #b18a51;
+  box-shadow: 0 0 16px #b58b4c44;
+}
+
+.music-box p {
+  margin: 0 0 12px;
+  color: #ead5a9;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.music-button {
+  padding: 11px 20px;
+  color: #49301e;
+  background: linear-gradient(135deg, #f0d69e, #bd9656);
+  border: 1px solid #f4dfb4;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.music-button:hover {
+  box-shadow: 0 0 15px #f1d08a;
+}
+
+.music-status {
+  min-height: 18px;
+  margin-top: 10px;
+  color: #e8d1a3;
+  font-size: 12px;
+}
+
+.footer {
+  margin-top: 25px;
+  text-align: center;
+  color: #e1c38f;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+@media(max-width: 520px) {
+  body { padding: 15px 7px 30px; }
+
+  .pages { padding: 35px 20px; }
+
+  .chapters { gap: 9px; }
+
+  .chapter-button {
+    min-height: 82px;
+    font-size: 10px;
+    padding: 10px 5px;
+  }
+
+  .story-panel { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<a class="back" href="index.html">← VOLVER A LA PORTADA</a>
+
+<main class="book">
+<div class="pages">
+<div class="content">
+
+  <div class="ornament">✧ ⚜ ✧</div>
+
+  <div class="eyebrow">Las antiguas crónicas</div>
+
+  <h1>La Herencia<br>del Primer Reino</h1>
+
+  <p class="subtitle">Un reino espera a sus herederos...</p>
+
+  <div class="divider">❖ ✦ ❖</div>
+
+  <p class="intro">
+    Bienvenido, viajero. Abre las crónicas y descubre
+    las leyes, los secretos y las oportunidades que
+    aguardan en estas tierras.
+  </p>
+
+  <div class="instruction">
+    ELIGE UN CAPÍTULO PARA DESCUBRIRLO
+  </div>
+
+  <div class="chapters">
+
+    <button class="chapter-button active" onclick="showChapter('welcome', this)">
+      <span class="symbol">♛</span>
+      EL REINO
+    </button>
+
+    <button class="chapter-button" onclick="showChapter('races', this)">
+      <span class="symbol">⚜</span>
+      LAS NUEVE RAZAS
+    </button>
+
+    <button class="chapter-button" onclick="showChapter('guilds', this)">
+      <span class="symbol">⚔</span>
+      LOS SEIS GREMIOS
+    </button>
+
+    <button class="chapter-button" onclick="showChapter('adventures', this)">
+      <span class="symbol">❖</span>
+      AVENTURAS
+    </button>
+
+    <button class="chapter-button" onclick="showChapter('rewards', this)">
+      <span class="symbol">✧</span>
+      TESOROS Y RECOMPENSAS
+    </button>
+
+    <button class="chapter-button" onclick="showChapter('rules', this)">
+      <span class="symbol">📜</span>
+      LEYES DEL REINO
+    </button>
+
+  </div>
+
+  <section class="story-panel visible" id="welcome">
+    <h2>El comienzo de tu historia</h2>
+    <p>
+      Seis gremios aspiran a conseguir el mayor honor:
+      convertirse en los herederos del Primer Reino.
+      Tu aventura comienza aquí.
+    </p>
+  </section>
+
+  <section class="story-panel" id="races">
+    <h2>Nueve caminos, nueve orígenes</h2>
+    <p>
+      Elfos, humanos, enanos, demonios, vampiros,
+      hombres bestia, dragones, hadas y orcos.
+    </p>
+    <p>
+      Elige tu raza al crear tu personaje.
+      Tu elección será permanente.
+    </p>
+  </section>
+
+  <section class="story-panel" id="guilds">
+    <h2>La disputa entre los gremios</h2>
+    <p>
+      Seis gremios reunirán aventureros de distintas
+      razas y habilidades. Todos competirán por la
+      herencia del Primer Reino.
+    </p>
+    <p>
+      La victoria dependerá de la participación,
+      las misiones y la colaboración de sus miembros.
+    </p>
+  </section>
+
+  <section class="story-panel" id="adventures">
+    <h2>El reino está lleno de aventuras</h2>
+    <p>
+      Participa en misiones, eventos y desafíos.
+      Explora, coopera con otros jugadores y ayuda
+      a tu gremio a conseguir puntos.
+    </p>
+  </section>
+
+  <section class="story-panel" id="rewards">
+    <h2>Los tesoros aguardan</h2>
+    <p>
+      Consigue monedas de oro, armas, armaduras,
+      pociones, materiales y objetos especiales.
+    </p>
+    <p>
+      Algunas recompensas estarán disponibles
+      durante eventos y celebraciones.
+    </p>
+  </section>
+
+  <section class="story-panel" id="rules">
+    <h2>Las leyes de estas tierras</h2>
+    <p>
+      Respeta a los demás aventureros y las reglas
+      de cada actividad. Si tu personaje cae en combate,
+      será trasladado al hospital para recuperarse.
+    </p>
+  </section>
+
+  <div class="close-hint">
+    ✦ Pulsa otro capítulo para seguir explorando ✦
+  </div>
+
+  <div class="music-box">
+    <p>♫ MÚSICA DE LAS ANTIGUAS TIERRAS</p>
+    <button class="music-button" id="musicButton" onclick="toggleMusic()">
+      ▶ ESCUCHAR MÚSICA
+    </button>
+    <div class="music-status" id="musicStatus">
+      Activa la música cuando quieras.
+    </div>
+  </div>
+
+  <audio id="music" src="medieval-ambient.mp3" loop preload="none"></audio>
+
+</div>
+</div>
+</main>
+
+<footer class="footer">
+  LA HERENCIA DEL PRIMER REINO
+</footer>
+
+<script>
+function showChapter(id, button) {
+  document.querySelectorAll(".story-panel").forEach(panel => {
+    panel.classList.remove("visible");
+  });
+
+  document.querySelectorAll(".chapter-button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("visible");
+  button.classList.add("active");
+}
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+
+async function toggleMusic() {
+  if (music.paused) {
+    musicStatus.textContent = "Cargando música...";
+
+    try {
+      await music.play();
+      music.volume = 0.35;
+      musicButton.textContent = "Ⅱ PAUSAR MÚSICA";
+      musicStatus.textContent = "La música del reino está sonando.";
+    } catch (error) {
+      musicStatus.textContent =
+        "No se encuentra la música. Comprueba que el MP3 esté subido correctamente.";
+    }
+  } else {
+    music.pause();
+    musicButton.textContent = "▶ ESCUCHAR MÚSICA";
+    musicStatus.textContent = "Música pausada.";
+  }
+}
+</script>
+
+</body>
+</html>
