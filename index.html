@@ -167,11 +167,10 @@ actualizarHora();
 setInterval(moverHabitantes, 5000);
 setInterval(actualizarHora, 10000);
 </script>
+</body>
+</html>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+
 
 html, body {
   margin: 0;
@@ -405,6 +404,142 @@ h1 {
     margin-top: 55px;
   }
 }
+
+/* MAPA ISOMÉTRICO DEL REINO */
+
+.kingdom {
+  min-height: 100vh;
+  padding: 55px 15px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #49321e, #100b08 75%);
+  border-top: 2px solid #75502b;
+}
+
+.kingdom h2 {
+  font-family: 'Cinzel Decorative', serif;
+  color: #d7b779;
+  font-size: clamp(25px, 5vw, 42px);
+}
+
+.kingdom p {
+  color: #c5b18c;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.map-scene {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 560px;
+  margin: 35px auto;
+  overflow: hidden;
+  border: 3px solid #987344;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 38px, #d5bd7130 39px 40px),
+    repeating-linear-gradient(-45deg, transparent 0 38px, #d5bd7130 39px 40px),
+    radial-gradient(ellipse, #597044, #263c28 75%);
+  box-shadow: 0 15px 40px #000b, inset 0 0 45px #101a10;
+}
+
+.map-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, #10150e99);
+  pointer-events: none;
+}
+
+.building {
+  position: absolute;
+  width: 125px;
+  min-height: 75px;
+  padding: 12px 5px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #f0dfb8;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 1px 2px 3px #000;
+  background: linear-gradient(145deg, #947047, #4a2d1b);
+  border: 2px solid #d0ad70;
+  box-shadow: 5px 8px 0 #17100c99, 0 0 15px #0008;
+  z-index: 2;
+}
+
+.building .symbol { font-size: 29px; }
+
+.castle { left: 50%; top: 24%; }
+.tavern { left: 19%; top: 54%; }
+.market { left: 80%; top: 54%; }
+.guild { left: 29%; top: 83%; }
+.training { left: 70%; top: 83%; }
+.hospital { left: 50%; top: 58%; }
+
+.character {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+  transition: left 3s ease-in-out, top 3s ease-in-out;
+  text-align: center;
+  width: 65px;
+  pointer-events: none;
+}
+
+.character-icon {
+  display: block;
+  font-size: 29px;
+  filter: drop-shadow(2px 4px 2px #000);
+  animation: idle 1.2s infinite alternate;
+}
+
+.character-name {
+  display: inline-block;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #17100de8;
+  color: #f5dfb2;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.character-status {
+  display: block;
+  color: #e8c98b;
+  font-size: 8px;
+  text-shadow: 1px 1px 2px black;
+}
+
+@keyframes idle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+.map-info {
+  color: #d7b779;
+  font-size: 12px;
+  margin: 15px auto;
+}
+
+@media(max-width: 500px) {
+  .map-scene { height: 510px; }
+  .building {
+    width: 95px;
+    min-height: 65px;
+    font-size: 10px;
+  }
+  .building .symbol { font-size: 24px; }
+  .character { width: 55px; }
+  .character-icon { font-size: 25px; }
+}
+
 </style>
 </head>
 
