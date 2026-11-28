@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170f0a">
+  <meta name="description" content="La Herencia del Primer Reino. Un mundo medieval de gremios, razas, aventuras y secretos.">
+
+  <title>La Herencia del Primer Reino</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@400;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #100b08;
+      color: #ead9b5;
+      font-family: 'IM Fell English', serif;
+    }
+
+    /* PRESENTACIÓN */
+
+    .wall {
+      min-height: 100vh;
+      padding: 35px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at center, #63452b 0%, #29190f 55%, #100b08 100%);
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      padding: 18px;
+      background:
+        linear-gradient(135deg, #d6bd8b, #b99560 45%, #d7bd8a);
+      box-shadow: 0 0 45px #000b, 0 0 12px #d5b77b55;
+      transform: rotate(-0.5deg);
+    }
+
+    .inner {
+      position: relative;
+      min-height: 650px;
+      padding: 45px 25px;
+      border: 3px double #56391f;
+      outline: 1px solid #79542f;
+      outline-offset: -10px;
+      text-align: center;
+      color: #382313;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse, #ead7ad 0%, #d1b582 75%, #b99560 100%);
+    }
+
+    .inner::before,
+    .inner::after {
+      content: "✦";
+      position: absolute;
+      color: #79542f;
+      font-size: 30px;
+    }
+
+    .inner::before {
+      top: 20px;
+      left: 25px;
+    }
+
+    .inner::after {
+      bottom: 20px;
+      right: 25px;
+    }
+
+    .top-ornament,
+    .bottom-ornament {
+      color: #79542f;
+      font-size: 25px;
+      letter-spacing: 12px;
+    }
+
+    .top-ornament {
+      margin-bottom: 35px;
+    }
+
+    .bottom-ornament {
+      margin-top: 35px;
+    }
+
+    .poster-label {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .poster-title {
+      max-width: 620px;
+      margin: 0;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(35px, 8vw, 65px);
+      line-height: 1.2;
+      font-weight: 900;
+      text-shadow: 2px 3px 0 #9d7a4d55;
+    }
+
+    .poster-subtitle {
+      margin: 25px 0;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(16px, 4vw, 23px);
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .poster-description {
+      max-width: 450px;
+      font-size: 17px;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .seal {
+      width: 75px;
+      height: 75px;
+      margin-top: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      color: #e4c58a;
+      background: radial-gradient(circle, #9b3024, #57160f);
+      border: 4px double #d0a86b;
+      box-shadow: 0 5px 12px #0005;
+    }
+
+    .enter-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 15px 30px;
+      color: #ead6ac;
+      background: linear-gradient(145deg, #58391f, #24150d);
+      border: 2px solid #9c7848;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0 5px 12px #0005;
+    }
+
+    .enter-button:hover {
+      background: #80552e;
+      transform: translateY(-3px);
+    }
+
+    /* MAPA DEL REINO */
+
+    .kingdom {
+      min-height: 100vh;
+      padding: 65px 15px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, #49321e, #100b08 75%);
+      border-top: 2px solid #75502b;
+    }
+
+    .kingdom h2 {
+      margin: 0 0 18px;
+      font-family: 'Cinzel Decorative', serif;
+      color: #d7b779;
+      font-size: clamp(25px, 5vw, 42px);
+    }
+
+    .kingdom-intro {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #c5b18c;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .map-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px auto 15px;
+      color: #e2c58e;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+    }
+
+    .map-scene {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 560px;
+      margin: 25px auto;
+      overflow: hidden;
+      border: 4px double #987344;
+      border-radius: 12px;
+      background:
+        radial-gradient(ellipse at 50% 45%, #71814a 0%, #425d37 55%, #263c28 100%);
+      box-shadow: 0 15px 40px #000b, inset 0 0 45px #101a10;
+    }
+
+    .map-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.35;
+      background:
+        repeating-linear-gradient(45deg, transparent 0 38px, #d5bd7130 39px 40px),
+        repeating-linear-gradient(-45deg, transparent 0 38px, #d5bd7130 39px 40px);
+      pointer-events: none;
+    }
+
+    .map-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 35%, #10150e99);
+      pointer-events: none;
+    }
+
+    .path {
+      position: absolute;
+      height: 17px;
+      background: #b49a6c;
+      border: 2px solid #80633e;
+      border-radius: 50%;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    .path-one {
+      width: 75%;
+      left: 12%;
+      top: 48%;
+      transform: rotate(25deg);
+    }
+
+    .path-two {
+      width: 65%;
+      left: 18%;
+      top: 72%;
+      transform: rotate(-12deg);
+    }
+
+    .building {
+      position: absolute;
+      width: 125px;
+      min-height: 80px;
+      padding: 10px 5px;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #f0dfb8;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: bold;
+      text-shadow: 1px 2px 3px #000;
+      background: linear-gradient(145deg, #947047, #4a2d1b);
+      border: 2px solid #d0ad70;
+      border-radius: 5px;
+      box-shadow: 5px 8px 0 #17100c99, 0 0 15px #0008;
+      z-index: 2;
+    }
+
+    .building .symbol {
+      font-size: 29px;
+    }
+
+    .castle {
+      left: 50%;
+      top: 22%;
+      width: 155px;
+      min-height: 105px;
+      background: linear-gradient(145deg, #a58b69, #58442e);
+    }
+
+    .tavern {
+      left: 18%;
+      top: 48%;
+    }
+
+    .market {
+      left: 82%;
+      top: 48%;
+    }
+
+    .guild {
+      left: 27%;
+      top: 82%;
+    }
+
+    .training {
+      left: 73%;
+      top: 82%;
+    }
+
+    .hospital {
+      left: 50%;
+      top: 57%;
+    }
+
+    /* HABITANTES */
+
+    .character {
+      position: absolute;
+      z-index: 5;
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 50%;
+      transition: left 3s ease-in-out, top 3s ease-in-out;
+      text-align: center;
+      width: 65px;
+      pointer-events: none;
+    }
+
+    .character-icon {
+      display: block;
+      font-size: 29px;
+      filter: drop-shadow(2px 4px 2px #000);
+      animation: idle 1.2s infinite alternate;
+    }
+
+    .character-name {
+      display: inline-block;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #17100de8;
+      color: #f5dfb2;
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      white-space: nowrap;
+    }
+
+    .character-status {
+      display: block;
+      color: #ffe0a2;
+      font-size: 9px;
+      text-shadow: 1px 1px 2px black;
+      white-space: nowrap;
+    }
+
+    @keyframes idle {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-4px);
+      }
+    }
+
+    .map-note {
+      color: #bba57e;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .footer {
+      padding: 30px 15px;
+      text-align: center;
+      color: #947b56;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      border-top: 1px solid #594027;
+      background: #100b08;
+    }
+
+    /* MÓVILES */
+
+    @media (max-width: 500px) {
+      .wall {
+        padding: 15px 10px;
+      }
+
+      .poster {
+        padding: 10px;
+      }
+
+      .inner {
+        min-height: 570px;
+        padding: 35px 18px;
+      }
+
+      .poster-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+      }
+
+      .poster-description {
+        font-size: 15px;
+      }
+
+      .map-scene {
+        height: 510px;
+      }
+
+      .building {
+        width: 95px;
+        min-height: 65px;
+        font-size: 9px;
+      }
+
+      .building .symbol {
+        font-size: 24px;
+      }
+
+      .castle {
+        width: 115px;
+        min-height: 85px;
+      }
+
+      .character {
+        width: 55px;
+      }
+
+      .character-icon {
+        font-size: 25px;
+      }
+
+      .character-name {
+        font-size: 8px;
+      }
+
+      .character-status {
+        font-size: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CARTEL DE PRESENTACIÓN -->
+
+  <div class="wall">
+    <main class="poster">
+      <div class="inner">
+
+        <div class="top-ornament">✧ ✦ ✧</div>
+
+        <div class="poster-label">
+          Una nueva era está por comenzar
+        </div>
+
+        <h1 class="poster-title">
+          La Herencia<br>
+          del Primer Reino
+        </h1>
+
+        <h2 class="poster-subtitle">
+          La disputa por la herencia
+        </h2>
+
+        <p class="poster-description">
+          Un reino dividido. Antiguas alianzas.
+          Seis grandes gremios enfrentados por un
+          legado que podría cambiar el destino de todos.
+        </p>
+
+        <div class="seal">⚜</div>
+
+        <a href="#reino" class="enter-button">
+          ENTRAR AL REINO
+        </a>
+
+        <div class="bottom-ornament">✧ ✦ ✧</div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- EL REINO Y SU MAPA -->
+
+  <section class="kingdom" id="reino">
+
+    <h2>El reino te espera</h2>
+
+    <p class="kingdom-intro">
+      Tras las murallas del antiguo reino, la vida continúa.
+      Sus habitantes recorren las calles, trabajan,
+      entrenan y construyen sus propias historias.
+    </p>
+
+    <div class="map-info">
+      <span id="clock">Hora del reino: --:--</span>
+      <span>✦</span>
+      <span>Habitantes: 4</span>
+    </div>
+
+    <div class="map-scene" id="mapa">
+
+      <div class="path path-one"></div>
+      <div class="path path-two"></div>
+
+      <div class="building castle">
+        <span class="symbol">🏰</span>
+        Castillo Real
+      </div>
+
+      <div class="building tavern">
+        <span class="symbol">🍺</span>
+        Taberna
+      </div>
+
+      <div class="building market">
+        <span class="symbol">🏪</span>
+        Mercado
+      </div>
+
+      <div class="building guild">
+        <span class="symbol">⚔️</span>
+        Gremios
+      </div>
+
+      <div class="building training">
+        <span class="symbol">🛡️</span>
+        Entrenamiento
+      </div>
+
+      <div class="building hospital">
+        <span class="symbol">🏥</span>
+        Hospital
+      </div>
+
+      <div class="character" id="habitante1">
+        <span class="character-icon">🧝</span>
+        <span class="character-name">Arin</span>
+        <span class="character-status">Paseando</span>
+      </div>
+
+      <div class="character" id="habitante2">
+        <span class="character-icon">🧙</span>
+        <span class="character-name">Lira</span>
+        <span class="character-status">Paseando</span>
+      </div>
+
+      <div class="character" id="habitante3">
+        <span class="character-icon">🧛</span>
+        <span class="character-name">Kael</span>
+        <span class="character-status">Paseando</span>
+      </div>
+
+      <div class="character" id="habitante4">
+        <span class="character-icon">🧝‍♀️</span>
+        <span class="character-name">Bruma</span>
+        <span class="character-status">Paseando</span>
+      </div>
+
+    </div>
+
+    <p class="map-note">
+      Los habitantes siguen sus rutinas a lo largo del día.
+    </p>
+
+  </section>
+
+  <footer class="footer">
+    LA HERENCIA DEL PRIMER REINO · UN MUNDO POR DESCUBRIR
+  </footer>
+
+  <!-- MOVIMIENTO DE LOS HABITANTES -->
+
+  <script>
+    const habitantes = [
+      {
+        id: "habitante1",
+        ruta: {
+          manana: ["training", "market"],
+          tarde: ["guild", "castle"],
+          noche: ["tavern", "castle"]
+        }
+      },
+      {
+        id: "habitante2",
+        ruta: {
+          manana: ["market", "castle"],
+          tarde: ["hospital", "guild"],
+          noche: ["tavern", "castle"]
+        }
+      },
+      {
+        id: "habitante3",
+        ruta: {
+          manana: ["castle", "training"],
+          tarde: ["market", "guild"],
+          noche: ["castle", "tavern"]
+        }
+      },
+      {
+        id: "habitante4",
+        ruta: {
+          manana: ["training", "hospital"],
+          tarde: ["castle", "market"],
+          noche: ["tavern", "castle"]
+        }
+      }
+    ];
+
+    const lugares = {
+      castle: {
+        x: 50,
+        y: 22,
+        nombre: "En el castillo"
+      },
+      tavern: {
+        x: 18,
+        y: 48,
+        nombre: "En la taberna"
+      },
+      market: {
+        x: 82,
+        y: 48,
+        nombre: "En el mercado"
+      },
+      guild: {
+        x: 27,
+        y: 82,
+        nombre: "Visitando los gremios"
+      },
+      training: {
+        x: 73,
+        y: 82,
+        nombre: "Entrenando"
+      },
+      hospital: {
+        x: 50,
+        y: 57,
+        nombre: "En el hospital"
+      }
+    };
+
+    let pasos = [0, 0, 0, 0];
+
+    function obtenerActividad() {
+      const hora = new Date().getHours();
+
+      if (hora >= 6 && hora < 12) {
+        return "manana";
+      }
+
+      if (hora >= 12 && hora < 19) {
+        return "tarde";
+      }
+
+      return "noche";
+    }
+
+    function moverHabitantes() {
+      const actividad = obtenerActividad();
+
+      habitantes.forEach((habitante, indice) => {
+        const ruta = habitante.ruta[actividad];
+        const destino = ruta[pasos[indice] % ruta.length];
+        const lugar = lugares[destino];
+
+        const personaje = document.getElementById(habitante.id);
+
+        if (!personaje) return;
+
+        personaje.style.left = lugar.x + "%";
+        personaje.style.top = lugar.y + "%";
+
+        personaje.querySelector(".character-status").textContent =
+          lugar.nombre;
+
+        pasos[indice]++;
+      });
+    }
+
+    function actualizarHora() {
+      const ahora = new Date();
+      const reloj = document.getElementById("clock");
+
+      if (!reloj) return;
+
+      reloj.textContent =
+        "Hora del reino: " +
+        ahora.toLocaleTimeString("es-ES", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+    }
+
+    moverHabitantes();
+    actualizarHora();
+
+    setInterval(moverHabitantes, 5000);
+    setInterval(actualizarHora, 10000);
+  </script>
+
+</body>
+</html>
